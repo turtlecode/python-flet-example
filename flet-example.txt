@@ -1,0 +1,156 @@
+import flet as ft
+
+def main(page: ft.Page):
+    page.add(ft.Text("Hello Flet!", size=72))
+
+ft.app(target=main)
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    txt = ft.Text("Click the button", size=48)
+
+    def click(e):
+        txt.value = "Clicked!"
+        page.update()
+
+    page.add(txt, ft.ElevatedButton("CLICK", on_click=click, width=300, height=80))
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    output = ft.Text("", size=48)
+
+    def submit(e):
+        output.value = inp.value
+        page.update()
+
+    inp = ft.TextField(width=600, text_size=32)
+    btn = ft.ElevatedButton("Submit", on_click=submit, width=260, height=70)
+
+    page.add(inp, btn, output)
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    count = 0
+    t = ft.Text("0", size=96)
+
+    def inc(e):
+        nonlocal count
+        count += 1
+        t.value = str(count)
+        page.update()
+
+    page.add(t, ft.ElevatedButton("+", width=150, height=100, on_click=inc))
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    page.add(
+        ft.Column(
+            [ft.Text("A", size=50), ft.Text("B", size=50), ft.Text("C", size=50)],
+            spacing=20
+        )
+    )
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    page.add(
+        ft.Row(
+            [ft.Text("One", size=40), ft.Text("Two", size=40), ft.Text("Three", size=40)],
+            spacing=40
+        )
+    )
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    t = ft.Text("OFF", size=48)
+
+    def change(e):
+        t.value = "ON" if sw.value else "OFF"
+        page.update()
+
+    sw = ft.Switch(value=False, on_change=change)
+
+    page.add(sw, t)
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    t = ft.Text("50", size=48)
+
+    def slide(e):
+        t.value = str(int(slider.value))
+        page.update()
+
+    slider = ft.Slider(value=50, min=0, max=100, on_change=slide, width=700)
+
+    page.add(slider, t)
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    t = ft.Text("", size=40)
+
+    def change(e):
+        t.value = "Checked" if cb.value else "Unchecked"
+        page.update()
+
+    cb = ft.Checkbox(label="Option", on_change=change)
+
+    page.add(cb, t)
+
+ft.app(target=main)
+
+
+--
+
+import flet as ft
+
+def main(page: ft.Page):
+    items = [ft.Text(f"Item {i}", size=40) for i in range(1, 11)]
+    lv = ft.ListView(items, spacing=10, height=500)
+
+    page.add(lv)
+
+ft.app(target=main)
